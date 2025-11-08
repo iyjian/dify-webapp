@@ -4,7 +4,6 @@ import {
   Bars3Icon,
   PencilSquareIcon,
 } from '@heroicons/react/24/solid'
-import AppIcon from '@/app/components/base/app-icon'
 export interface IHeaderProps {
   title: string
   isMobile?: boolean
@@ -30,7 +29,7 @@ const Header: FC<IHeaderProps> = ({
         )
         : <div></div>}
       <div className='flex items-center space-x-2'>
-        <AppIcon size="small" />
+        【工业技术】
         <div className=" text-sm text-gray-800 font-bold">{title}</div>
       </div>
       {isMobile
