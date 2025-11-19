@@ -48,6 +48,7 @@ export const MessageRatings = ['like', 'dislike', null] as const
 export type MessageRating = typeof MessageRatings[number]
 
 export interface Feedbacktype {
+  appId?: string
   rating: MessageRating
   content?: string | null
 }
@@ -96,7 +97,7 @@ export type ChatItem = IChatItem & {
   workflowProcess?: WorkflowProcess
 }
 
-export interface ResponseHolder {}
+export interface ResponseHolder { }
 
 export interface ConversationItem {
   id: string

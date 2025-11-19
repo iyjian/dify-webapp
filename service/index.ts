@@ -40,23 +40,24 @@ export const sendChatMessage = async (
   }, { onData, onCompleted, onThought, onFile, onError, getAbortController, onMessageEnd, onMessageReplace, onNodeStarted, onWorkflowStarted, onWorkflowFinished, onNodeFinished })
 }
 
-export const fetchConversations = async () => {
-  return get('conversations', { params: { limit: 100, first_id: '' } })
+export const fetchConversations = async (appId: string) => {
+  return get('conversations', { params: { limit: 100, first_id: '', appId } })
 }
 
-export const fetchChatList = async (conversationId: string) => {
-  return get('messages', { params: { conversation_id: conversationId, limit: 20, last_id: '' } })
+export const fetchChatList = async (conversationId: string, appId: string) => {
+  return get('messages', { params: { conversation_id: conversationId, limit: 20, last_id: '', appId } })
 }
 
 // init value. wait for server update
-export const fetchAppParams = async () => {
-  return get('parameters')
+// TODO: 不知道怎么传appId
+export const fetchAppParams = async (appId: string) => {
+  return get('parameters', { params: { appId } })
 }
 
 export const updateFeedback = async ({ url, body }: { url: string, body: Feedbacktype }) => {
   return post(url, { body })
 }
 
-export const generationConversationName = async (id: string) => {
-  return post(`conversations/${id}/name`, { body: { auto_generate: true } })
+export const generationConversationName = async (id: string, appId: string) => {
+  return post(`conversations/${id}/name`, { body: { auto_generate: true, appId } })
 }

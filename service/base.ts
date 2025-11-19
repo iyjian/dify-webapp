@@ -380,7 +380,7 @@ export const ssePost = (
   const { body } = options
   if (body) { options.body = JSON.stringify(body) }
 
-  globalThis.fetch(urlWithPrefix, options)
+  globalThis.fetch(`${urlWithPrefix}?appId=${body.appId}`, options)
     .then((res: any) => {
       if (!/^(2|3)\d{2}$/.test(res.status)) {
         // eslint-disable-next-line no-new
